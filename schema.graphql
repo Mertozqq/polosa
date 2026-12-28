@@ -1,0 +1,24 @@
+type Table { id: ID!, name: String! }
+enum Platform { telegram max vk }
+type Channel { id: ID!, title: String!, username: String, demo: Boolean!, platform: Platform! }
+type Metrics { state: String!, source: String, views: String, likes: String, comments: String, checkedAt: String }
+type Delivery { channelId: ID!, state: String!, remoteUrl: String, publishedAt: String, problem: String, text: String! }
+type Publication {
+  id: ID!, tableId: ID!, title: String!, text: String!, channelId: ID, channelIds: [ID!]!, deliveries: [Delivery!]!, videoUrl: String,
+  fileName: String, fileSize: Int, state: String!, scheduledAt: String, publishedAt: String, remoteUrl: String,
+  problem: String, updatedAt: String!, revision: Int!, metrics: Metrics!
+}
+type Workspace { tables: [Table!]!, channels: [Channel!]!, items: [Publication!]! }
+input PostInput { title: String!, text: String!, tableId: ID!, channelId: ID, channelIds: [ID!], videoUrl: String }
+type Query { me: String, demoEnabled: Boolean!, workspace: Workspace! }
+type Mutation {
+  addTable(name: String!): Boolean!
+  connect(channel: String, token: String, demo: Boolean, platform: Platform): Boolean!
+  create(input: PostInput!): Publication!
+  save(id: ID!, revision: Int!, input: PostInput!): Publication!
+  schedule(id: ID!, revision: Int!, at: String): Publication!
+  cancel(id: ID!, revision: Int!): Publication!
+  editPublished(id: ID!, revision: Int!, text: String!, channelId: ID): Publication!
+  remove(id: ID!, revision: Int!, channelId: ID): Publication!
+  metrics(id: ID!, revision: Int!): Publication!
+}

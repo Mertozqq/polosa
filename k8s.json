@@ -1,0 +1,346 @@
+{
+  "apiVersion": "v1",
+  "kind": "List",
+  "items": [
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "mongo"
+      },
+      "spec": {
+        "selector": {
+          "app": "mongo"
+        },
+        "ports": [
+          {
+            "port": 27017
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "metadata": {
+        "name": "mongo"
+      },
+      "spec": {
+        "replicas": 1,
+        "strategy": {
+          "type": "Recreate"
+        },
+        "selector": {
+          "matchLabels": {
+            "app": "mongo"
+          }
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "app": "mongo"
+            }
+          },
+          "spec": {
+            "containers": [
+              {
+                "name": "mongo",
+                "image": "mongo:8.0",
+                "volumeMounts": [
+                  {
+                    "name": "data",
+                    "mountPath": "/data/db"
+                  }
+                ],
+                "readinessProbe": {
+                  "tcpSocket": {
+                    "port": 27017
+                  }
+                }
+              }
+            ],
+            "volumes": [
+              {
+                "name": "data",
+                "persistentVolumeClaim": {
+                  "claimName": "polosa-data"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "identity"
+      },
+      "spec": {
+        "selector": {
+          "app": "identity"
+        },
+        "ports": [
+          {
+            "port": 4381
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "metadata": {
+        "name": "identity"
+      },
+      "spec": {
+        "replicas": 1,
+        "selector": {
+          "matchLabels": {
+            "app": "identity"
+          }
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "app": "identity"
+            }
+          },
+          "spec": {
+            "containers": [
+              {
+                "name": "identity",
+                "image": "polosa:1.0",
+                "imagePullPolicy": "IfNotPresent",
+                "command": [
+                  "node",
+                  "dist/server/identity.js"
+                ],
+                "env": [
+                  {
+                    "name": "BIND",
+                    "value": "0.0.0.0"
+                  },
+                  {
+                    "name": "SERVICE_KEY",
+                    "valueFrom": {
+                      "secretKeyRef": {
+                        "name": "polosa",
+                        "key": "SERVICE_KEY"
+                      }
+                    }
+                  },
+                  {
+                    "name": "MONGO_URI",
+                    "value": "mongodb://mongo:27017"
+                  }
+                ],
+                "readinessProbe": {
+                  "httpGet": {
+                    "path": "/health",
+                    "port": 4381
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "content"
+      },
+      "spec": {
+        "selector": {
+          "app": "content"
+        },
+        "ports": [
+          {
+            "port": 4382
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "metadata": {
+        "name": "content"
+      },
+      "spec": {
+        "replicas": 1,
+        "selector": {
+          "matchLabels": {
+            "app": "content"
+          }
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "app": "content"
+            }
+          },
+          "spec": {
+            "containers": [
+              {
+                "name": "content",
+                "image": "polosa:1.0",
+                "imagePullPolicy": "IfNotPresent",
+                "command": [
+                  "node",
+                  "dist/server/content.js"
+                ],
+                "env": [
+                  {
+                    "name": "BIND",
+                    "value": "0.0.0.0"
+                  },
+                  {
+                    "name": "SERVICE_KEY",
+                    "valueFrom": {
+                      "secretKeyRef": {
+                        "name": "polosa",
+                        "key": "SERVICE_KEY"
+                      }
+                    }
+                  },
+                  {
+                    "name": "MONGO_URI",
+                    "value": "mongodb://mongo:27017"
+                  },
+                  {
+                    "name": "CHANNEL_KEY",
+                    "valueFrom": {
+                      "secretKeyRef": {
+                        "name": "polosa",
+                        "key": "CHANNEL_KEY"
+                      }
+                    }
+                  },
+                  {
+                    "name": "YOUTUBE_API_KEY",
+                    "valueFrom": {
+                      "secretKeyRef": {
+                        "name": "polosa",
+                        "key": "YOUTUBE_API_KEY",
+                        "optional": true
+                      }
+                    }
+                  }
+                ],
+                "readinessProbe": {
+                  "httpGet": {
+                    "path": "/health",
+                    "port": 4382
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "gateway"
+      },
+      "spec": {
+        "selector": {
+          "app": "gateway"
+        },
+        "ports": [
+          {
+            "port": 4380
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "metadata": {
+        "name": "gateway"
+      },
+      "spec": {
+        "replicas": 1,
+        "selector": {
+          "matchLabels": {
+            "app": "gateway"
+          }
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "app": "gateway"
+            }
+          },
+          "spec": {
+            "containers": [
+              {
+                "name": "gateway",
+                "image": "polosa:1.0",
+                "imagePullPolicy": "IfNotPresent",
+                "command": [
+                  "node",
+                  "dist/server/gateway.js"
+                ],
+                "env": [
+                  {
+                    "name": "BIND",
+                    "value": "0.0.0.0"
+                  },
+                  {
+                    "name": "SERVICE_KEY",
+                    "valueFrom": {
+                      "secretKeyRef": {
+                        "name": "polosa",
+                        "key": "SERVICE_KEY"
+                      }
+                    }
+                  },
+                  {
+                    "name": "IDENTITY_URL",
+                    "value": "http://identity:4381"
+                  },
+                  {
+                    "name": "CONTENT_URL",
+                    "value": "http://content:4382"
+                  }
+                ],
+                "readinessProbe": {
+                  "httpGet": {
+                    "path": "/health",
+                    "port": 4380
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "PersistentVolumeClaim",
+      "metadata": {
+        "name": "polosa-data"
+      },
+      "spec": {
+        "accessModes": [
+          "ReadWriteOnce"
+        ],
+        "resources": {
+          "requests": {
+            "storage": "1Gi"
+          }
+        }
+      }
+    }
+  ]
+}

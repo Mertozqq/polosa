@@ -1,0 +1,56 @@
+x-service: &service
+  build: .
+  restart: unless-stopped
+  environment: &env
+    BIND: 0.0.0.0
+    SERVICE_KEY: ${SERVICE_KEY:?Set SERVICE_KEY}
+    MONGO_URI: mongodb://mongo:27017
+services:
+  mongo:
+    image: mongo:8.0
+    volumes: [data:/data/db]
+    healthcheck:
+      test: ["CMD","mongosh","--quiet","--eval","db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+  identity:
+    <<: *service
+    command: ["node","dist/server/identity.js"]
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:4381/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 3s
+      timeout: 2s
+      retries: 20
+    depends_on:
+      mongo: {condition: service_healthy}
+  content:
+    <<: *service
+    command: ["node","dist/server/content.js"]
+    environment:
+      <<: *env
+      CHANNEL_KEY: ${CHANNEL_KEY:?Set CHANNEL_KEY}
+      ALLOW_DEMO: ${ALLOW_DEMO:-0}
+      YOUTUBE_API_KEY: ${YOUTUBE_API_KEY:-}
+    depends_on:
+      mongo: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:4382/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 3s
+      timeout: 2s
+      retries: 20
+  gateway:
+    <<: *service
+    ports: ["127.0.0.1:${HOST_PORT:-4380}:4380"]
+    environment:
+      BIND: 0.0.0.0
+      SERVICE_KEY: ${SERVICE_KEY:?Set SERVICE_KEY}
+      IDENTITY_URL: http://identity:4381
+      CONTENT_URL: http://content:4382
+      ALLOW_DEMO: ${ALLOW_DEMO:-0}
+    depends_on:
+      identity: {condition: service_healthy}
+      content: {condition: service_healthy}
+volumes:
+  data:
+

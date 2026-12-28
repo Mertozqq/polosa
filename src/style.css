@@ -1,0 +1,141 @@
+@font-face{
+  font-family:"Russo One Gameloft";
+  src:url("/fonts/russo-one-gameloft.ttf") format("truetype");
+  font-style:normal;
+  font-weight:400;
+  font-display:swap;
+}
+:root{font-family:"Trebuchet MS",system-ui,sans-serif;color:#20273a;background:#f4f4f8;line-height:1.5;font-synthesis:none;--accent:#a93934;--line:#dce0eb;--paper:#fff;--sub:#4f5870;--ink:#192039;--shadow:0 2px 4px #18244208,0 12px 30px #18244207}
+*{box-sizing:border-box}
+body{margin:0}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:1px solid #c8cddd;border-radius:8px;padding:9px 13px;background:#fff;color:#323d62;font-weight:600;line-height:1.4}
+button:hover{background:#edf0f8}
+button:disabled{opacity:.6;cursor:default}
+button.primary{background:var(--accent);color:white;border-color:var(--accent)}
+button.primary:hover{background:#872e2d}
+button.plain{background:transparent;border-color:transparent}
+button.danger{color:#9b3427}
+.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+a{color:#3d4c8e;text-underline-offset:3px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(1.9rem,4vw,3rem);line-height:1.1;letter-spacing:-.025em}
+h2{font-size:1.22rem;line-height:1.25}
+small{color:var(--sub)}
+:focus-visible{outline:3px solid #596bb9;outline-offset:3px}
+.shell{display:grid;grid-template-columns:218px minmax(0,1fr);min-height:100vh}
+.sidebar{background:var(--ink);color:#fff;padding:30px 16px;display:flex;align-self:start;min-height:100vh;position:sticky;top:0}
+.sidebar nav{display:flex;flex-direction:column;gap:5px;width:100%}
+.nav-button{text-align:left;background:transparent;border-color:transparent;color:#e0e5fa;display:flex;gap:12px;align-items:center}
+.nav-button span:not(.avatar){width:18px;text-align:center}
+.nav-button:hover{background:#2a3455}
+.nav-button[aria-current]{background:#2f3a60;border-color:#4a5477;color:#fff;box-shadow:inset 3px 0 #ee9a8c}
+.account-nav{margin-top:auto;gap:8px;padding-inline:9px;white-space:nowrap}
+.avatar{flex:none;border-radius:50%;width:34px;height:34px;display:grid;place-content:center;background:#f6d2bd;color:#6c3427;font-weight:700}
+.account-nav .avatar{width:24px;height:24px;font-size:.8rem}
+.shell-content,.auth-layout{display:flex;flex-direction:column;min-width:0;min-height:100vh}
+.workspace,.site-footer{padding-inline:clamp(20px,4vw,58px);min-width:0;max-width:1600px;width:100%;margin-inline:auto}
+.workspace{flex:1;padding-block:38px 48px}
+.site-footer{padding-block:18px 22px;border-top:1px solid var(--line);color:var(--ink)}
+.wordmark{font-family:"Russo One Gameloft","Trebuchet MS",sans-serif;font-size:1.2rem;line-height:1}
+.account-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:1000px}
+.account-grid > .card + .card{margin-top:0}
+.account-grid h2{min-height:34px;display:flex;align-items:center}
+.profile-details{margin:14px 0 18px}
+.profile-details div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.profile-details dt{color:var(--sub)}
+.profile-details dd{min-width:0;margin:0;text-align:right;overflow-wrap:anywhere;font-weight:700}
+.page-header{display:flex;gap:20px;align-items:center;justify-content:space-between;margin-bottom:22px;padding-bottom:20px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.page-header p{color:var(--sub);margin-top:8px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:20px;min-width:0;box-shadow:var(--shadow)}
+.card+.card{margin-top:14px}
+.stats,.price-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:20px}
+.stat.card,.price-grid .card{margin-top:0}
+.stat span{color:var(--sub);font-size:.9rem}
+.stat.card{border-top:3px solid #8a94bf}
+.stat strong{display:block;font-size:1.95rem;line-height:1.3;font-variant-numeric:tabular-nums}
+.table-card{padding:0;overflow:hidden}
+.table-top{padding:14px;display:grid;gap:10px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{border-color:transparent;background:#f1f2f8}
+.tabs button[aria-pressed=true]{background:#e9e7fa;color:#4a356c;border-color:#d6cff0}
+.table-top .actions input{max-width:230px}
+.table-scroll{overflow:auto}
+table{border-collapse:collapse;width:100%;min-width:850px;font-size:.88rem}
+th,td{text-align:left;border-top:1px solid var(--line);padding:12px;vertical-align:top}
+th{background:#eff0f7;color:#3d4865;white-space:nowrap;font-weight:700}
+tbody tr:nth-child(even){background:#fafafe}
+tbody tr:hover{background:#f2f2fa}
+td:first-child{min-width:160px}
+td:last-child{white-space:nowrap}
+td a,td small{display:block;overflow-wrap:anywhere}
+td a{margin-top:3px}
+td strong{overflow-wrap:anywhere}
+.warning{color:#983b27;max-width:170px}
+.table-empty{text-align:center;padding:36px 16px;color:var(--sub);border-top:1px solid var(--line)}
+.pill{display:inline-block;border-radius:20px;background:#e9eaf3;padding:3px 9px;font-size:.8rem;color:#3c4664;white-space:nowrap}
+.s-published{background:#d9f2dc;color:#14592c}
+.s-scheduled,.s-sending,.s-changing{background:#eef0ff;color:#394795}
+.s-failed,.s-uncertain{background:#ffe9db;color:#8a351e}
+input,textarea,select{padding:9px 10px;border:1px solid #bdc4d8;border-radius:7px;background:#fff;color:#20273a;min-width:0}
+label{display:block;font-weight:600;font-size:.91rem}
+label>input,label>select,label>textarea{width:100%;display:block;margin:5px 0 10px;font-weight:400}
+textarea{resize:vertical;min-height:125px}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 14px}
+.dialog .actions{margin-top:10px}
+.dialog .editor-state{margin:0 0 10px}
+.note{padding:10px 12px;margin:10px 0;background:#edf0fb;border-radius:6px;color:#313e69}
+.note.error{background:#fff0ec;color:#8b382a}
+.channel-form{max-width:790px}
+.channel-form>p,.card>p{color:var(--sub);margin:10px 0 15px}
+.section-heading{display:flex;align-items:center;gap:12px}
+.icon-circle{display:grid;place-content:center;width:38px;height:38px;border-radius:50%;background:#f1eaff;color:#533e78}
+.channel-row{display:flex;align-items:center;gap:12px;justify-content:space-between;border-top:1px solid var(--line);padding:13px 0;margin-top:9px}
+.channel-row small{display:block}
+.price-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.price-grid h2{margin-top:9px}
+.plan-pro{background:#f5effe}
+.dialog::backdrop{background:#141c37a8}
+.dialog{border:0;color:inherit;background:white;width:min(800px,calc(100% - 28px));max-height:94vh;overflow:auto;padding:21px;border-radius:12px;box-shadow:0 12px 36px #11193630}
+.dialog-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.dialog-top button{font-size:1.2rem}
+.auth{flex:1;display:grid;grid-template-columns:1fr 1fr;background:#fff}
+.auth-side{background:radial-gradient(ellipse at 6% 100%,#523957 0%,transparent 59%),var(--ink);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:clamp(24px,5vw,70px);gap:25px}
+.auth-side h1{max-width:550px;margin-top:10px;color:#fff}
+.auth-side small,.auth-side p{color:#e0e5fa}
+.auth-panel{display:grid;place-items:center;padding:26px;background:#f4f4f8}
+.auth-panel form{width:min(440px,100%);padding:clamp(20px,4vw,36px);background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+.auth-panel h2{font-size:2rem;margin-bottom:19px}
+.auth-panel button{display:block;margin-top:12px}
+.startup{padding:28px}
+@media(max-width:850px){.shell{display:flex;flex-direction:column}
+.sidebar{position:static;align-self:stretch;min-height:0;padding:12px 16px}
+.sidebar nav{flex-direction:row;flex-wrap:wrap}
+.account-nav{margin:0 0 0 auto}
+.shell-content{flex:1;min-height:0}
+.workspace{padding-top:23px}}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.auth{display:block}
+.auth-side{padding:24px;min-height:220px}
+.auth-side h1{font-size:2rem}
+.auth-panel{padding:25px 20px}
+.form-grid,.price-grid,.account-grid{grid-template-columns:1fr}
+.workspace,.site-footer{padding-inline:14px}
+.sidebar nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.account-nav{grid-column:1 / -1;margin:0}
+.nav-button{font-size:.85rem;padding:8px}
+.card{padding:14px}
+.table-card{padding:0}}
+
+.form-grid select,#post-text{display:block;width:100%;margin:5px 0 10px}
+.destination-picker,.delivery-results{margin:14px 0}
+.destination-picker h3,.delivery-results h3{font-size:.95rem;margin:0 0 7px}
+.destination-options{display:flex;gap:7px;flex-wrap:wrap}
+.destination-option{display:flex;align-items:center;gap:7px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;cursor:pointer}
+.destination-option>input{display:inline-block;width:auto;margin:0;accent-color:var(--accent)}
+.delivery-list{list-style:none;padding:0;margin:0;display:grid;gap:7px}
+.delivery-list li{overflow-wrap:anywhere}
+.delivery-results .delivery-list li{padding:9px;border:1px solid var(--line);border-radius:8px}
+.s-partial{background:#fff0d7;color:#70400f}
+#delivery-text{display:block;width:100%;margin:6px 0 10px}
